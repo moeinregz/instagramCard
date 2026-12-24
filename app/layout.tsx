@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "کارت اینستاگرامی | فعال‌سازی",
-  description: "فعال‌سازی کارت اختصاصی اینستاگرام کسب‌وکارها",
+  title: "پیکاسو کارت | PIKASO CARD",
+  description: "پیکاسو کارت؛ یه کارت کوچیک برای ارتباط‌های بزرگ‌تر. اتصال سریع مشتری‌ها به اینستاگرام کسب‌وکار شما.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
