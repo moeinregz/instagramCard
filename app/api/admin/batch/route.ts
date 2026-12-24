@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
     const base = (process.env.NEXT_PUBLIC_BASE_URL || new URL(req.url).origin).replace(/\/+$/, "");
     const db = await getDb();
     const cards = db.collection("cards");
-    const counter = db.collection("counters");
+    const counter = db.collection<{ _id: string; seq: number }>("counters");
     const existing = await cards.countDocuments({ code: { $regex: /^CARD-\d{5}$/ } });
     await counter.updateOne({ _id: "card-sequence" }, { $setOnInsert: { seq: existing } }, { upsert: true });
     const created: Array<{ code: string; qrDataUrl: string; url: string }> = [];
