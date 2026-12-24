@@ -12,20 +12,11 @@ export function safeEqual(a: string, b: string): boolean {
 }
 
 export function normalizeInstagramUrl(input: string): string | null {
-  let raw = input.trim();
-  if (!raw) return null;
-  if (!/^https?:\/\//i.test(raw)) raw = "https://" + raw;
-  try {
-    const url = new URL(raw);
-    const host = url.hostname.toLowerCase().replace(/^www\./, "");
-    if (host !== "instagram.com" && host !== "instagr.am") return null;
-    const parts = url.pathname.split("/").filter(Boolean);
-    if (!parts.length) return null;
-    const reserved = ["accounts", "explore", "reels", "direct", "about", "developer"];
-    if (reserved.includes(parts[0].toLowerCase())) return null;
-    // Keep only the profile path; discard query strings and tracking params.
-    return `https://www.instagram.com/${encodeURIComponent(decodeURIComponent(parts[0]))}/`;
-  } catch {
-    return null;
-  }
+  let username = input.trim().replace(/^@+/, "");
+  // Accept a username only, not a full URL. Do not silently accept spaces or path fragments.
+  if (!/^[A-Za-z0-9._]{1,30}$/.test(username)) return null;
+  if (username.startsWith(".") || username.endsWith(".") || username.includes("..")) return null;
+  const reserved = ["accounts", "explore", "reels", "direct", "about", "developer", "stories"];
+  if (reserved.includes(username.toLowerCase())) return null;
+  return `https://instagram.com/${username}`;
 }
