@@ -81,18 +81,43 @@ export default function AdminPage() {
     finally { setExportBusy(false); }
   }
 
-  return <main className="page"><div className="wrap admin">
-    <header className="topbar"><div className="brand"><div className="brandmark">پ</div><span>مدیریت کارت‌ها</span></div><a className="pill" href="/">صفحه اصلی</a></header>
-    <section className="hero"><span className="eyebrow">پنل مدیریت خصوصی</span><h1>تولید کارت و فایل چاپ</h1><p className="lead">تعداد را وارد کن؛ برای هر کارت QR منحصربه‌فرد ساخته می‌شود و می‌توانی PDF چاپی و فایل SVG قابل ویرایش بگیری.</p></section>
-    <div className="adminCard"><label className="field" htmlFor="admin-token">توکن مدیریت (ADMIN_TOKEN)</label><input className="input" id="admin-token" value={token} onChange={e=>setToken(e.target.value)} placeholder="توکن محرمانه Vercel" type="password" autoComplete="current-password"/><button className="btn" onClick={loadStats}>دریافت آمار کارت‌ها</button>
-      {stats && <div className="features"><div className="feature"><strong>{stats.total}</strong><span>کل کارت‌ها</span></div><div className="feature"><strong>{stats.active}</strong><span>فعال</span></div><div className="feature"><strong>{stats.scans}</strong><span>اسکن ثبت‌شده</span></div></div>}
+  return <main className="adminShell" dir="rtl">
+    <aside className="adminSidebar">
+      <a className="adminBrand" href="/"><span className="adminLogo">پ</span><span>پیکاسو <b>کارت</b><small>پنل مدیریت</small></span></a>
+      <div className="adminNavLabel">فضای کاری</div>
+      <a className="adminNav active" href="#overview"><span>▦</span> نمای کلی</a>
+      <a className="adminNav" href="#create"><span>▣</span> ساخت کارت‌ها</a>
+      <a className="adminNav" href="#exports"><span>⇩</span> خروجی چاپ</a>
+      <div className="sidebarBottom"><span className="statusDot"/> سیستم مدیریت کارت‌ها <small>نسخه وب</small></div>
+    </aside>
+    <div className="adminMain">
+      <header className="adminTopbar"><div><span className="adminOverline">PIKASO CARD / ADMIN</span><h1>داشبورد مدیریت</h1><p>همه‌چیز برای ساخت، پیگیری و آماده‌سازی کارت‌ها یک‌جا.</p></div><a href="/" className="adminHomeLink">↗ مشاهده سایت</a></header>
+      <section className="adminTokenBar"><div className="tokenIcon">⌘</div><div className="tokenText"><strong>دسترسی امن مدیر</strong><span>برای دریافت آمار و ساخت کارت، توکن مدیریت را وارد کن.</span></div><div className="tokenInputWrap"><input className="adminInput" id="admin-token" value={token} onChange={e=>setToken(e.target.value)} placeholder="ADMIN_TOKEN" type="password" autoComplete="current-password"/><button className="adminPrimary small" onClick={loadStats}>اتصال و دریافت آمار</button></div></section>
+      <section id="overview" className="adminStatsGrid">
+        <article className="adminStat"><div className="statHead"><span>مجموع کارت‌ها</span><span className="statIcon">▣</span></div><strong>{stats ? stats.total.toLocaleString('fa-IR') : '—'}</strong><small>تمام کارت‌های ثبت‌شده</small></article>
+        <article className="adminStat"><div className="statHead"><span>کارت‌های فعال</span><span className="statIcon green">✓</span></div><strong>{stats ? stats.active.toLocaleString('fa-IR') : '—'}</strong><small>متصل به صفحه اینستاگرام</small></article>
+        <article className="adminStat"><div className="statHead"><span>کارت‌های غیرفعال</span><span className="statIcon blue">◷</span></div><strong>{stats ? stats.inactive.toLocaleString('fa-IR') : '—'}</strong><small>آماده برای فعال‌سازی</small></article>
+        <article className="adminStat"><div className="statHead"><span>اسکن‌های ثبت‌شده</span><span className="statIcon yellow">⌁</span></div><strong>{stats ? stats.scans.toLocaleString('fa-IR') : '—'}</strong><small>مجموع اسکن‌های گزارش‌شده</small></article>
+      </section>
+      <div className="adminWorkspace">
+        <section id="create" className="adminPanel createPanel"><div className="adminPanelTitle"><div><span className="panelEyebrow">BATCH GENERATOR</span><h2>ساخت دسته‌ای کارت</h2><p>برای هر کارت یک شناسه و QR اختصاصی ایجاد می‌شود.</p></div><span className="panelBadge">۰۱ / تولید</span></div>
+          <label className="adminLabel" htmlFor="prefix">پیشوند شناسه کارت</label><input id="prefix" className="adminInput" value={prefix} onChange={e=>setPrefix(e.target.value)} maxLength={12} placeholder="CARD"/>
+          <label className="adminLabel" htmlFor="count">تعداد کارت‌ها</label><div className="countInputRow"><input id="count" className="adminInput" value={count} onChange={e=>setCount(e.target.value)} type="number" min="1" max="1000"/><span>عدد · حداکثر ۱۰۰۰</span></div>
+          <div className="batchHint"><span>✦</span><div><strong>آماده‌سازی سریع</strong><small>شناسه‌ها یکتا هستند و QR هر کارت جداگانه ساخته می‌شود.</small></div></div>
+          <button className="adminPrimary full" onClick={createBatch} disabled={busy || !token}>{busy ? <><span className="spinner"/> در حال ساخت کارت‌ها...</> : <>ساخت کارت‌ها و QR <span>←</span></>}</button>
+        </section>
+        <section id="exports" className="adminPanel exportPanel"><div className="adminPanelTitle"><div><span className="panelEyebrow">PRINT STUDIO</span><h2>مرکز خروجی چاپ</h2><p>فایل‌های موردنیاز چاپخانه را دریافت کن.</p></div><span className="printIcon">▤</span></div>
+          <div className="exportOption"><span className="exportFile pdf">PDF</span><div><strong>فایل آماده چاپ</strong><small>کارت ۲۰×۲۰ سانتی‌متر · چندصفحه‌ای</small></div><span className="exportCheck">✓</span></div>
+          <button className="adminPrimary full" onClick={downloadPrintPdf} disabled={!cards.length || exportBusy}>{exportBusy ? 'در حال آماده‌سازی...' : 'دانلود PDF چاپخانه'}</button>
+          <div className="exportOption"><span className="exportFile svg">SVG</span><div><strong>فایل‌های لایه‌باز</strong><small>هر کارت با QR مستقل در یک فایل</small></div></div>
+          <button className="adminSecondary full" onClick={downloadLayeredSvgs} disabled={!cards.length || exportBusy}>دانلود فایل‌های SVG (ZIP)</button>
+          <button className="adminTextButton" onClick={downloadCsv} disabled={!cards.length}>دانلود فهرست شناسه‌ها (CSV) <span>↓</span></button>
+          {!cards.length && <div className="emptyState"><span>▧</span><strong>هنوز کارت جدیدی ساخته نشده</strong><small>ابتدا تعداد را مشخص کن و کارت‌ها را بساز.</small></div>}
+        </section>
+      </div>
+      {message && <div className="adminMessage" role="status"><span>ⓘ</span>{message}</div>}
+      {cards.length > 0 && <section className="adminPanel generatedPanel"><div className="adminPanelTitle"><div><span className="panelEyebrow">GENERATED CARDS</span><h2>کارت‌های ساخته‌شده <span className="resultCount">{cards.length.toLocaleString('fa-IR')}</span></h2><p>پیش‌نمایش ۱۲ کارت اول از این سری.</p></div><button className="adminSecondary" onClick={downloadCsv}>خروجی CSV</button></div><div className="generatedGrid">{cards.slice(0,12).map(c=><div key={c.code} className="generatedItem"><img src={c.qrDataUrl} alt={`QR ${c.code}`}/><div><strong>{c.code}</strong><small>QR اختصاصی</small></div><span className="statusDot"/></div>)}</div></section>}
+      <footer className="adminFooter"><span>PIKASO CARD</span><span>اطلاعات دسترسی و فایل‌های چاپی را امن نگه دار.</span></footer>
     </div>
-    <div className="adminGrid" style={{marginTop:16}}>
-      <section className="adminCard"><h2>ساخت دسته کارت‌ها</h2><p>برای چاپ سری جدید، تعداد را وارد کن. برای جلوگیری از تولید ناخواسته، قبل از ساخت مطمئن شو تعداد درست است.</p><label className="field" htmlFor="prefix">پیشوند شناسه</label><input id="prefix" className="input" value={prefix} onChange={e=>setPrefix(e.target.value)} maxLength={12}/><label className="field" htmlFor="count">تعداد کارت (حداکثر ۱۰۰۰)</label><input id="count" className="input" value={count} onChange={e=>setCount(e.target.value)} type="number" min="1" max="1000"/><button className="btn" onClick={createBatch} disabled={busy || !token}>{busy?"در حال ساخت...":"ساخت QR و کارت‌ها"}</button></section>
-      <section className="adminCard"><h2>خروجی چاپخانه</h2><p>PDF چندصفحه‌ای در اندازه ۲۰×۲۰ سانتی‌متر؛ هر صفحه یک کارت با QR واقعی مخصوص همان شناسه. فایل SVG هم لایه‌های جداگانه تصویر و QR را نگه می‌دارد.</p><button className="btn" onClick={downloadPrintPdf} disabled={!cards.length || exportBusy}>{exportBusy?"در حال آماده‌سازی...":"دانلود PDF آماده چاپ"}</button><button className="btn" onClick={downloadLayeredSvgs} disabled={!cards.length || exportBusy} style={{background:"#172033"}}>دانلود فایل‌های لایه‌باز SVG (ZIP)</button><button className="btn" onClick={downloadCsv} disabled={!cards.length} style={{background:"#ADC7E9",color:"#131D38"}}>دانلود CSV شناسه‌ها</button><p>QRها به آدرس سایت متصل‌اند؛ قبل از چاپ ۱۰۰ عدد، یک نمونه را در اندازه واقعی اسکن کن.</p></section>
-    </div>
-    {message && <div className="notice" role="status" style={{background:"#ADC7E9",color:"#131D38",marginTop:16}}>{message}</div>}
-    {cards.length>0 && <section className="adminCard" style={{marginTop:16}}><h2>پیش‌نمایش ({cards.length} کارت)</h2><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(120px,1fr))",gap:12}}>{cards.slice(0,12).map(c=><div key={c.code} className="feature"><img src={c.qrDataUrl} alt={`QR ${c.code}`} style={{width:"100%",maxWidth:140}}/><strong>{c.code}</strong></div>)}</div></section>}
-    <footer className="footer">فایل‌های چاپی و کدهای فعال‌سازی را امن نگه دار.</footer>
-  </div></main>;
+  </main>;
 }

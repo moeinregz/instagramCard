@@ -61,7 +61,7 @@ export default function Home() {
     <section className="landingHero">
       <div className="heroCopy">
         <p className="heroKicker">کارت هوشمند اینستاگرام</p>
-        <h1 className="brandTitle">یه اسکن،<br/><span>یه ارتباط.</span></h1>
+        <h1 className="brandTitle">یه اسکن،<br className="desktopBreak"/><span> یه ارتباط.</span></h1>
         <div className="featureGrid">
           <div className="landingFeature"><div className="featureTop"><WalletIcon/><CheckIcon/></div><strong>کم‌هزینه و اقتصادی</strong></div>
           <div className="landingFeature"><div className="featureTop"><TimerIcon/><CheckIcon/></div><strong>فعال‌سازی ۵ دقیقه‌ای</strong></div>
