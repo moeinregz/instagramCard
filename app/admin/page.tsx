@@ -5,6 +5,7 @@ import { jsPDF } from "jspdf";
 import JSZip from "jszip";
 
 type Card = { code: string; qrDataUrl: string; url: string };
+type ManagedCard = { code: string; status?: string; instagramUrl?: string; createdAt?: string | Date };
 const CARD_SIZE = 200;
 const QR_BOX = { x: 74.2, y: 133.2, w: 51.8, h: 47.8 };
 const QR = { x: 77.8, y: 135.2, w: 45.0, h: 45.0 };
@@ -18,6 +19,9 @@ export default function AdminPage() {
   const [cards, setCards] = useState<Card[]>([]);
   const [message, setMessage] = useState("");
   const [stats, setStats] = useState<{total:number;active:number;inactive:number;scans:number}|null>(null);
+  const [inventory, setInventory] = useState<ManagedCard[]>([]);
+  const [inventoryBusy, setInventoryBusy] = useState(false);
+  const [deletingCode, setDeletingCode] = useState("");
 
   async function createBatch() {
     setBusy(true); setMessage(""); setCards([]);
@@ -33,6 +37,40 @@ export default function AdminPage() {
     setMessage("");
     try { const res = await fetch("/api/admin/stats", {headers:{"x-admin-token":token}}); const data = await res.json(); if(!res.ok) throw new Error(data.error || "خطا"); setStats(data); }
     catch(e) { setMessage(e instanceof Error ? e.message : "خطا"); }
+  }
+  async function loadInventory() {
+    setInventoryBusy(true); setMessage("");
+    try {
+      const res = await fetch("/api/admin/cards", { headers: { "x-admin-token": token } });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "دریافت کارت‌ها ناموفق بود.");
+      setInventory(data.cards || []);
+    } catch (e) { setMessage(e instanceof Error ? e.message : "خطا در دریافت کارت‌ها"); }
+    finally { setInventoryBusy(false); }
+  }
+  async function deleteOneCard(code: string) {
+    if (!window.confirm(`کارت ${code} و سوابق اسکن آن حذف شود؟ این کار قابل بازگشت نیست.`)) return;
+    setDeletingCode(code); setMessage("");
+    try {
+      const res = await fetch("/api/admin/cards", { method: "DELETE", headers: { "Content-Type": "application/json", "x-admin-token": token }, body: JSON.stringify({ code }) });
+      const data = await res.json(); if (!res.ok) throw new Error(data.error || "حذف کارت ناموفق بود.");
+      setMessage(data.message); setInventory(prev => prev.filter(c => c.code !== code)); setCards(prev => prev.filter(c => c.code !== code));
+      await loadStats();
+    } catch (e) { setMessage(e instanceof Error ? e.message : "حذف کارت ناموفق بود."); }
+    finally { setDeletingCode(""); }
+  }
+  async function deleteAllCards() {
+    const first = window.confirm("هشدار: تمام کارت‌ها و سوابق اسکن آن‌ها حذف می‌شوند. این عملیات قابل بازگشت نیست. ادامه می‌دهی؟");
+    if (!first) return;
+    const confirmation = window.prompt('برای تأیید نهایی دقیقاً عبارت DELETE ALL CARDS را وارد کن:');
+    if (confirmation !== "DELETE ALL CARDS") { setMessage("حذف همه کارت‌ها لغو شد؛ عبارت تأیید مطابقت نداشت."); return; }
+    setInventoryBusy(true); setMessage("");
+    try {
+      const res = await fetch("/api/admin/cards", { method: "DELETE", headers: { "Content-Type": "application/json", "x-admin-token": token }, body: JSON.stringify({ all: true, confirmation }) });
+      const data = await res.json(); if (!res.ok) throw new Error(data.error || "حذف همه کارت‌ها ناموفق بود.");
+      setInventory([]); setCards([]); setMessage(data.message); await loadStats();
+    } catch (e) { setMessage(e instanceof Error ? e.message : "حذف همه کارت‌ها ناموفق بود."); }
+    finally { setInventoryBusy(false); }
   }
   function downloadBlob(blob: Blob, name: string) {
     const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href=url; a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1500);
@@ -92,7 +130,7 @@ export default function AdminPage() {
     </aside>
     <div className="adminMain">
       <header className="adminTopbar"><div><span className="adminOverline">PIKASO CARD / ADMIN</span><h1>داشبورد مدیریت</h1><p>همه‌چیز برای ساخت، پیگیری و آماده‌سازی کارت‌ها یک‌جا.</p></div><a href="/" className="adminHomeLink">↗ مشاهده سایت</a></header>
-      <section className="adminTokenBar"><div className="tokenIcon">⌘</div><div className="tokenText"><strong>دسترسی امن مدیر</strong><span>برای دریافت آمار و ساخت کارت، توکن مدیریت را وارد کن.</span></div><div className="tokenInputWrap"><input className="adminInput" id="admin-token" value={token} onChange={e=>setToken(e.target.value)} placeholder="ADMIN_TOKEN" type="password" autoComplete="current-password"/><button className="adminPrimary small" onClick={loadStats}>اتصال و دریافت آمار</button></div></section>
+      <section className="adminTokenBar"><div className="tokenIcon">⌘</div><div className="tokenText"><strong>دسترسی امن مدیر</strong><span>برای دریافت آمار و ساخت کارت، توکن مدیریت را وارد کن.</span></div><div className="tokenInputWrap"><input className="adminInput" id="admin-token" value={token} onChange={e=>setToken(e.target.value)} placeholder="ADMIN_TOKEN" type="password" autoComplete="current-password"/><button className="adminPrimary small" onClick={async()=>{await loadStats(); await loadInventory();}}>اتصال و دریافت آمار</button></div></section>
       <section id="overview" className="adminStatsGrid">
         <article className="adminStat"><div className="statHead"><span>مجموع کارت‌ها</span><span className="statIcon">▣</span></div><strong>{stats ? stats.total.toLocaleString('fa-IR') : '—'}</strong><small>تمام کارت‌های ثبت‌شده</small></article>
         <article className="adminStat"><div className="statHead"><span>کارت‌های فعال</span><span className="statIcon green">✓</span></div><strong>{stats ? stats.active.toLocaleString('fa-IR') : '—'}</strong><small>متصل به صفحه اینستاگرام</small></article>
@@ -115,6 +153,11 @@ export default function AdminPage() {
           {!cards.length && <div className="emptyState"><span>▧</span><strong>هنوز کارت جدیدی ساخته نشده</strong><small>ابتدا تعداد را مشخص کن و کارت‌ها را بساز.</small></div>}
         </section>
       </div>
+      <section id="manage-cards" className="adminPanel generatedPanel">
+        <div className="adminPanelTitle"><div><span className="panelEyebrow">CARD MANAGEMENT</span><h2>مدیریت و حذف کارت‌ها</h2><p>کارت مشخص را جداگانه حذف کن یا همه را برای شروع دوباره پاک کن.</p></div><button className="adminSecondary" onClick={loadInventory} disabled={!token || inventoryBusy}>{inventoryBusy ? "در حال دریافت..." : "به‌روزرسانی فهرست"}</button></div>
+        <div className="deleteAllRow"><div><strong>شروع دوباره از صفر</strong><small>حذف همه کارت‌ها و سوابق اسکن؛ شناسه‌شمار هم بازنشانی می‌شود.</small></div><button className="dangerButton" onClick={deleteAllCards} disabled={!token || inventoryBusy}>حذف همه کارت‌ها</button></div>
+        {!inventory.length ? <div className="emptyState"><strong>فهرست کارت‌ها هنوز بارگذاری نشده</strong><small>برای دیدن کارت‌های موجود، ابتدا اتصال مدیر را برقرار کن و «به‌روزرسانی فهرست» را بزن.</small></div> : <div className="managedCardsList">{inventory.map(c=><div className="managedCardRow" key={c.code}><div className="managedCardCode"><strong>{c.code}</strong><small>{c.status === "active" ? "فعال" : "غیرفعال"}{c.instagramUrl ? " · متصل به اینستاگرام" : ""}</small></div><span className={`managedStatus ${c.status === "active" ? "isActive" : ""}`}>{c.status === "active" ? "فعال" : "غیرفعال"}</span><button className="dangerOutlineButton" onClick={()=>deleteOneCard(c.code)} disabled={!!deletingCode || inventoryBusy}>{deletingCode === c.code ? "در حال حذف..." : "حذف کارت"}</button></div>)}</div>}
+      </section>
       {message && <div className="adminMessage" role="status"><span>ⓘ</span>{message}</div>}
       {cards.length > 0 && <section className="adminPanel generatedPanel"><div className="adminPanelTitle"><div><span className="panelEyebrow">GENERATED CARDS</span><h2>کارت‌های ساخته‌شده <span className="resultCount">{cards.length.toLocaleString('fa-IR')}</span></h2><p>پیش‌نمایش ۱۲ کارت اول از این سری.</p></div><button className="adminSecondary" onClick={downloadCsv}>خروجی CSV</button></div><div className="generatedGrid">{cards.slice(0,12).map(c=><div key={c.code} className="generatedItem"><img src={c.qrDataUrl} alt={`QR ${c.code}`}/><div><strong>{c.code}</strong><small>QR اختصاصی</small></div><span className="statusDot"/></div>)}</div></section>}
       <footer className="adminFooter"><span>PIKASO CARD</span><span>اطلاعات دسترسی و فایل‌های چاپی را امن نگه دار.</span></footer>
