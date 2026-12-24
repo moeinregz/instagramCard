@@ -56,10 +56,11 @@ export default function Home() {
   }
 
   return <main className="landing">
+    <div className="watermark" aria-hidden="true">PIKASO CARD</div>
     <nav className="nav"><a href="/" className="brand"><span className="brandmark">پ</span><span>پیکاسو <b>کارت</b></span></a><span className="navChip">کارت هوشمند اینستاگرام</span></nav>
     <section className="landingHero">
       <div className="heroCopy">
-        <p className="heroKicker">کارت هوشمند کسب‌وکار تو</p>
+        <p className="heroKicker">کارت هوشمند اینستاگرام</p>
         <h1 className="brandTitle">یه اسکن،<br/><span>یه ارتباط.</span></h1>
         <div className="featureGrid">
           <div className="landingFeature"><div className="featureTop"><WalletIcon/><CheckIcon/></div><strong>کم‌هزینه و اقتصادی</strong></div>
