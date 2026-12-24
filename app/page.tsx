@@ -45,11 +45,15 @@ export default function Home() {
     finally { setBusy(false); }
   }
 
-  if (activationMode) return <main className="activationPage"><div className="activationWrap">
+  if (activationMode) {
+    return (
+    <main className="activationPage"><div className="activationWrap">
     <header className="activationTop"><a href="/" className="miniBrand"><span className="miniMark">پ</span><span>پیکاسو <b>کارت</b></span></a><span className="activationTag">فعال‌سازی</span></header>
     <section className="activationHero"><span className="eyebrow">PIKASO CARD</span><h1>پیجت رو وصل کن<span>.</span></h1></section>
     <form className="panel" onSubmit={submit}><h2>فعال‌سازی کارت</h2><p className="sub">شناسه کارت: <strong>{code}</strong></p><label className="field" htmlFor="instagram">آیدی اینستاگرام</label><input className="input" id="instagram" value={instagram} onChange={e=>setInstagram(e.target.value)} placeholder="مثلاً regzly یا @regzly" required maxLength={100} autoCapitalize="none" autoCorrect="off"/><p className="sub inputHint">فقط آیدی پیج رو وارد کن.</p><button className="btn" disabled={busy || !code}>{busy ? "در حال فعال‌سازی..." : "فعال‌سازی کارت ←"}</button>{message && <div role="status" className={`notice ${message.type}`}>{message.text}</div>}</form>
-  </div></main>;
+  </div></main>
+    );
+  }
 
   return <main className="landing">
     <nav className="nav"><a href="/" className="brand"><span className="brandmark">پ</span><span>پیکاسو <b>کارت</b></span></a><span className="navChip">کارت هوشمند اینستاگرام</span></nav>
@@ -61,11 +65,11 @@ export default function Home() {
           <div className="landingFeature"><div className="featureTop"><WalletIcon/><CheckIcon/></div><strong>کم‌هزینه و اقتصادی</strong><span className="featureNote">مناسب برای هر کسب‌وکار</span></div>
           <div className="landingFeature"><div className="featureTop"><TimerIcon/><CheckIcon/></div><strong>فعال‌سازی ۵ دقیقه‌ای</strong><span className="featureNote">ساده و سریع</span></div>
         </div>
-        <a className="startButton" href="#steps"><span>شروع کن</span><span className="buttonArrow">←</span></a>
+        <a className="startButton" href="/order"><span>شروع کن</span><span className="buttonArrow">←</span></a>
         {message && <div role="status" className={`notice ${message.type}`}>{message.text}</div>}
       </div>
       <div className="cardStage" aria-label="نمونه کارت پیکاسو کارت">
-        <div className="productPhoto"><img src="/instagram-card.webp" alt="کارت اینستاگرام با طراحی رنگی"/><div className="photoQR" aria-hidden="true"><svg viewBox="0 0 21 21"><rect width="21" height="21" fill="#fff"/>{Array.from({length:21},(_,y)=>Array.from({length:21},(_,x)=>{const finder=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);const fx=x<7?x:x>13?x-14:x;const fy=y<7?y:y>13?y-14:y;const dark=(finder&&(fx===0||fx===6||fy===0||fy===6||(fx>=2&&fx<=4&&fy>=2&&fy<=4))||(!finder&&((x*y+x+y*3)%7<3||((x+2*y)%11===0)));return dark?<rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill="#131D38"/>:null}))}</svg></div></div>
+        <div className="productPhoto"><img src="/instagram-card.webp" alt="کارت اینستاگرام با طراحی رنگی"/><div className="photoQR" aria-hidden="true"><svg viewBox="0 0 21 21"><rect width="21" height="21" fill="#fff"/><path fill="#131D38" d="M1 1h7v7H1zM3 3v3h3V3zM13 1h7v7h-7zM15 3v3h3V3zM1 13h7v7H1zM3 15v3h3v-3zM10 1h2v2h-2zM9 5h3v2H9zM10 9h2v3h-2zM14 10h2v2h-2zM18 10h2v3h-2zM9 14h2v2H9zM12 14h3v2h-3zM16 15h2v2h-2zM10 18h3v2h-3zM14 19h2v1h-2zM19 18h1v2h-1z"/></svg></div></div>
       </div>
     </section>
     <section className="stepsSection" id="steps"><div className="stepsHeading"><span>از اینجا شروع می‌شه</span><h2>سه قدم تا اتصال</h2></div><div className="routeSteps"><div className="routeLine" aria-hidden="true"/><div className="step"><span className="stepNumber">۱</span><b>ثبت سفارش</b></div><div className="step"><span className="stepNumber">۲</span><b>دریافت کارت</b></div><div className="step"><span className="stepNumber">۳</span><b>اتصال اینستاگرام</b></div></div></section>
