@@ -36,7 +36,7 @@ export async function DELETE(req: NextRequest) {
         db.collection("scans").deleteMany({ cardCode: { $in: codes } }),
         db.collection("activationAttempts").deleteMany({ cardCode: { $in: codes } })
       ]);
-      await db.collection("counters").deleteOne({ _id: "card-sequence" });
+      await db.collection<{ _id: string; seq?: number }>("counters").deleteOne({ _id: "card-sequence" });
       return NextResponse.json({ success: true, deletedCount: deleted.deletedCount, message: `${deleted.deletedCount} کارت حذف شد. شمارنده برای شروع مجدد آماده است.` });
     }
     const code = typeof body.code === "string" ? body.code.trim() : "";
