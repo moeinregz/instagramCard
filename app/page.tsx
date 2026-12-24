@@ -62,14 +62,14 @@ export default function Home() {
         <p className="heroKicker">کارت هوشمند کسب‌وکار تو</p>
         <h1 className="brandTitle">یه اسکن،<br/><span>یه ارتباط.</span></h1>
         <div className="featureGrid">
-          <div className="landingFeature"><div className="featureTop"><WalletIcon/><CheckIcon/></div><strong>کم‌هزینه و اقتصادی</strong><span className="featureNote">مناسب برای هر کسب‌وکار</span></div>
-          <div className="landingFeature"><div className="featureTop"><TimerIcon/><CheckIcon/></div><strong>فعال‌سازی ۵ دقیقه‌ای</strong><span className="featureNote">ساده و سریع</span></div>
+          <div className="landingFeature"><div className="featureTop"><WalletIcon/><CheckIcon/></div><strong>کم‌هزینه و اقتصادی</strong></div>
+          <div className="landingFeature"><div className="featureTop"><TimerIcon/><CheckIcon/></div><strong>فعال‌سازی ۵ دقیقه‌ای</strong></div>
         </div>
         <a className="startButton" href="/order"><span>شروع کن</span><span className="buttonArrow">←</span></a>
         {message && <div role="status" className={`notice ${message.type}`}>{message.text}</div>}
       </div>
       <div className="cardStage" aria-label="نمونه کارت پیکاسو کارت">
-        <div className="productPhoto"><img src="/instagram-card.webp" alt="کارت اینستاگرام با طراحی رنگی"/><div className="photoQR" aria-hidden="true"><svg viewBox="0 0 21 21"><rect width="21" height="21" fill="#fff"/><path fill="#131D38" d="M1 1h7v7H1zM3 3v3h3V3zM13 1h7v7h-7zM15 3v3h3V3zM1 13h7v7H1zM3 15v3h3v-3zM10 1h2v2h-2zM9 5h3v2H9zM10 9h2v3h-2zM14 10h2v2h-2zM18 10h2v3h-2zM9 14h2v2H9zM12 14h3v2h-3zM16 15h2v2h-2zM10 18h3v2h-3zM14 19h2v1h-2zM19 18h1v2h-1z"/></svg></div></div>
+        <div className="productPhoto"><img src="/instagram-card.webp" alt="کارت پیکاسو روی شیشه مغازه با QR اینستاگرام"/></div>
       </div>
     </section>
     <section className="stepsSection" id="steps"><div className="stepsHeading"><span>از اینجا شروع می‌شه</span><h2>سه قدم تا اتصال</h2></div><div className="routeSteps"><div className="routeLine" aria-hidden="true"/><div className="step"><span className="stepNumber">۱</span><b>ثبت سفارش</b></div><div className="step"><span className="stepNumber">۲</span><b>دریافت کارت</b></div><div className="step"><span className="stepNumber">۳</span><b>اتصال اینستاگرام</b></div></div></section>
