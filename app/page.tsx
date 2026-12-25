@@ -5,16 +5,16 @@ import { FormEvent, useEffect, useState } from "react";
 type Notice = { type: "ok" | "err"; text: string } | null;
 
 function CheckIcon() {
-  return <svg className="checkDraw" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#F1ECE2"/><path d="m13 24 7 7 15-16" fill="none" stroke="#202421" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round"/></svg>;
+  return <svg className="checkDraw" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#102b1d" stroke="#35c879" strokeWidth="1.5"/><path d="m13 24 7 7 15-16" fill="none" stroke="#55e694" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round"/></svg>;
 }
 function BrandMark() {
   return <span className="brandmark" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="5" y="5" width="12" height="12" rx="3"/><rect x="23" y="5" width="12" height="12" rx="3"/><rect x="5" y="23" width="12" height="12" rx="3"/><path d="M23 23h5v5h7v7H23z"/><rect x="29" y="23" width="6" height="6" rx="1"/><circle cx="11" cy="29" r="2.3" fill="#E5484D"/></svg></span>;
 }
 function WalletIcon() {
-  return <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="16" width="48" height="36" rx="8" fill="#F1ECE2" stroke="#202421" strokeWidth="3"/><path d="M8 24h48" stroke="#202421" strokeWidth="3"/><path d="M40 34h16v12H40a6 6 0 0 1 0-12Z" fill="#B89A62" stroke="#202421" strokeWidth="3"/><circle cx="43" cy="40" r="1.8" fill="#202421"/></svg>;
+  return <svg className="featureIcon walletIcon" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="walletMetal" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fff"/><stop offset="1" stopColor="#aeb8c7"/></linearGradient></defs><rect x="7" y="15" width="50" height="38" rx="10" fill="#171b23" stroke="url(#walletMetal)" strokeWidth="2.5"/><path d="M8 25h48" stroke="#d7dce5" strokeWidth="2.5"/><path d="M39 34h18v13H39a6.5 6.5 0 0 1 0-13Z" fill="#9f1730" stroke="#f1a0ad" strokeWidth="1.8"/><circle cx="44" cy="40.5" r="2" fill="#fff"/><path d="M15 15v-3a5 5 0 0 1 5-5h27" fill="none" stroke="#d9e0eb" strokeWidth="2.5" strokeLinecap="round"/></svg>;
 }
 function TimerIcon() {
-  return <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="35" r="22" fill="#F1ECE2" stroke="#202421" strokeWidth="3"/><path d="M25 7h14M32 7v6M47 17l5-5" fill="none" stroke="#202421" strokeWidth="3.5" strokeLinecap="round"/><path d="M32 22v14l10 6" fill="none" stroke="#202421" strokeWidth="4" strokeLinecap="round"/><path d="m22 35 7 7 13-15" fill="none" stroke="#B89A62" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/></svg>;
+  return <svg className="featureIcon timerIcon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="35" r="23" fill="#171b23" stroke="#e8edf5" strokeWidth="2.5"/><path d="M24 6h16M32 6v7M48 17l5-5" fill="none" stroke="#e8edf5" strokeWidth="3.5" strokeLinecap="round"/><path d="M32 21v14l10 6" fill="none" stroke="#f05a72" strokeWidth="3.5" strokeLinecap="round"/><path d="m19 39 5 5 10-11" fill="none" stroke="#55e694" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"/></svg>;
 }
 
 export default function Home() {
@@ -78,7 +78,6 @@ export default function Home() {
     <nav className="nav"><a href="/" className="brand"><BrandMark/><span>پیکاسو <b>کارت</b></span></a><div className="navActions"><button className="themeToggle" type="button" onClick={toggleTheme} aria-label={darkMode ? "فعال کردن تم روشن" : "فعال کردن تم تاریک"} title={darkMode ? "تم روشن" : "تم تاریک"}><span className="themeGlyph">{darkMode ? "☼" : "☾"}</span><span className="themeLabel">{darkMode ? "روشن" : "تاریک"}</span></button></div></nav>
     <section className="landingHero">
       <div className="heroCopy">
-        <p className="heroKicker">کارت هوشمند اینستاگرام</p>
         <div className="titleLockup"><span className="englishBrand" aria-hidden="true">PIKASO CARD</span><h1 className="brandTitle"><span className="decodeLine">یه اسکن،</span><br className="desktopBreak"/><span className="decodeLine accentLine">یه ارتباط.</span></h1></div>
         <p className="heroDescription">کارت رو اسکن کن؛ مستقیم به اینستاگرامت وصل شو.</p>
         <div className="featureGrid">
