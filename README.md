@@ -39,3 +39,16 @@
 
 ## خروجی چاپ دسته‌ای
 در پنل `/admin` تعداد کارت‌ها را بسازید، سپس از «دانلود PDF آماده چاپ» برای PDF چندصفحه‌ای (هر صفحه ۲۰×۲۰ سانتی‌متر، یک QR اختصاصی) استفاده کنید. «دانلود فایل‌های لایه‌باز SVG (ZIP)» شامل یک SVG برای هر کارت است که تصویر اصلی و QR جداگانه قابل تعویض‌اند. فایل چاپی از `public/print-card-template.png` استفاده می‌کند؛ فایل صحنه روی شیشه برای پیش‌نمایش سایت در `public/instagram-card.webp` باقی می‌ماند. قبل از چاپ سری کامل، حتماً یک نمونه را در ابعاد واقعی چاپ و اسکن کنید.
+
+## Visual refresh (December 2026)
+
+The landing page visual system was refreshed while preserving the existing Next.js routes, activation flow, API endpoints, product image, and admin functionality.
+
+- Replaced the previous muted/competing colors with a consistent warm-ivory, deep-navy, teal, and coral palette.
+- Added matching dark-mode tokens and retained the theme preference toggle.
+- Tightened desktop hero spacing and reduced the product image footprint so the three-step section stays close to the hero.
+- Kept the two feature cards and single primary call to action.
+- Reworked mobile spacing and stacking for the hero, product image, and three steps.
+- Updated activation form surfaces to follow the same palette.
+
+Run `npm install`, then `npm run build` to validate/build in your deployment environment.
