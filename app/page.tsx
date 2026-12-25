@@ -8,7 +8,7 @@ function CheckIcon() {
   return <svg className="checkDraw" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#F1ECE2"/><path d="m13 24 7 7 15-16" fill="none" stroke="#202421" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round"/></svg>;
 }
 function BrandMark() {
-  return <span className="brandmark" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="5" y="5" width="12" height="12" rx="3"/><rect x="23" y="5" width="12" height="12" rx="3"/><rect x="5" y="23" width="12" height="12" rx="3"/><path d="M23 23h5v5h7v7H23z"/><rect x="29" y="23" width="6" height="6" rx="1"/></svg></span>;
+  return <span className="brandmark" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="5" y="5" width="12" height="12" rx="3"/><rect x="23" y="5" width="12" height="12" rx="3"/><rect x="5" y="23" width="12" height="12" rx="3"/><path d="M23 23h5v5h7v7H23z"/><rect x="29" y="23" width="6" height="6" rx="1"/><circle cx="11" cy="29" r="2.3" fill="#E5484D"/></svg></span>;
 }
 function WalletIcon() {
   return <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="16" width="48" height="36" rx="8" fill="#F1ECE2" stroke="#202421" strokeWidth="3"/><path d="M8 24h48" stroke="#202421" strokeWidth="3"/><path d="M40 34h16v12H40a6 6 0 0 1 0-12Z" fill="#B89A62" stroke="#202421" strokeWidth="3"/><circle cx="43" cy="40" r="1.8" fill="#202421"/></svg>;
@@ -23,12 +23,12 @@ export default function Home() {
   const [busy, setBusy] = useState(false);
   const [activationMode, setActivationMode] = useState(false);
   const [message, setMessage] = useState<Notice>(null);
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useState(true);
   const [themeWipe, setThemeWipe] = useState(false);
 
   useEffect(() => {
-    const savedTheme = window.localStorage.getItem("pikaso-card-theme");
-    const initialDark = savedTheme === "dark";
+    const savedTheme = window.localStorage.getItem("pikaso-card-theme-v2");
+    const initialDark = savedTheme ? savedTheme === "dark" : true;
     setDarkMode(initialDark);
     document.documentElement.dataset.theme = initialDark ? "dark" : "light";
     const params = new URLSearchParams(window.location.search);
@@ -47,7 +47,7 @@ export default function Home() {
     setThemeWipe(true);
     setDarkMode(nextDark);
     document.documentElement.dataset.theme = nextDark ? "dark" : "light";
-    window.localStorage.setItem("pikaso-card-theme", nextDark ? "dark" : "light");
+    window.localStorage.setItem("pikaso-card-theme-v2", nextDark ? "dark" : "light");
     window.setTimeout(() => setThemeWipe(false), 700);
   }
 
