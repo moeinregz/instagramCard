@@ -107,3 +107,95 @@
   .stepsHeading{margin-bottom:4px}
   .step{padding:5px 2px}
 }
+
+
+/* PIKASO CARD — refined luxury identity */
+:root{
+  --navy:#202421;
+  --blue:#F1ECE2;
+  --yellow:#B89A62;
+  --ink:#202421;
+  --muted:#77766F;
+  --line:#20242118;
+  --surface:#fffdf8;
+}
+.landing{
+  color:var(--ink);
+  background:
+    radial-gradient(ellipse at 79% 38%, #e8dfce 0%, transparent 42%),
+    linear-gradient(135deg,#f7f4ed 0%,#f0ece3 62%,#e9e1d3 100%);
+}
+.watermark{
+  color:transparent;
+  -webkit-text-stroke:1px #2024210b;
+  text-shadow:0 18px 55px #20242108;
+}
+.nav{padding-bottom:clamp(7px,1vh,14px);border-bottom:1px solid #20242113}
+.brand{color:#202421;letter-spacing:-.3px}
+.brand b{color:#9e7d43}
+.brandmark,.miniMark{
+  background:#202421;color:#f7f4ed;border:1px solid #b89a6266;
+  box-shadow:0 5px 16px #20242118;
+}
+.navChip{
+  color:#4e514a;background:#ffffff75;border:1px solid #20242117;
+  backdrop-filter:blur(12px);
+}
+.heroKicker{
+  color:#80683e;background:#b89a6215;border:1px solid #b89a6240;
+}
+.brandTitle{color:#202421;text-shadow:0 10px 30px #2024210c}
+.brandTitle span{color:#a8874e;text-shadow:none}
+.landingFeature{
+  background:linear-gradient(145deg,#fffdf8 0%,#eee8dc 100%);
+  color:#202421;border:1px solid #ffffffd9;
+  box-shadow:0 1px 0 #b89a6255,0 12px 28px #2024210b;
+}
+.landingFeature:hover{box-shadow:0 1px 0 #b89a6280,0 18px 34px #20242114}
+.startButton{
+  background:#202421;color:#f7f4ed;border:1px solid #b89a6277;
+  box-shadow:0 5px 0 #b89a62,0 13px 28px #20242118;
+}
+.startButton:hover{box-shadow:0 7px 0 #b89a62,0 17px 32px #20242120}
+.buttonArrow{background:#b89a62;color:#202421}
+.cardStage:before{background:#b89a621a;filter:blur(48px)}
+.productPhoto{
+  border:1px solid #b89a6270;
+  background:linear-gradient(145deg,#fffdf8,#e6dece);
+  box-shadow:0 26px 65px #20242120,inset 0 1px 0 #ffffff;
+}
+.productPhoto:hover{border-color:#a8874e}
+.stepsSection{
+  border-top:1px solid #20242120;
+  background:linear-gradient(180deg,#ffffff65,transparent);
+}
+.stepsHeading span{color:#9e7d43}
+.stepsSection h2{color:#202421}
+.routeLine{background:linear-gradient(90deg,#b89a62,#d5c6a9,#b89a62)}
+.step{
+  background:linear-gradient(135deg,#fffdf8,#eee8dc);
+  border:1px solid #20242115;color:#202421;
+  box-shadow:0 5px 18px #20242108,inset 0 1px 0 #fff;
+}
+.stepNumber{
+  border-color:#f0ece3;outline-color:#b89a62;
+  background:#202421;color:#f7f4ed;
+}
+/* Matching activation screen */
+.activationPage{
+  background:radial-gradient(ellipse at 50% 0%,#e8dfce 0%,#f7f4ed 58%);
+  color:#202421;
+}
+.miniBrand{color:#202421}.miniBrand b{color:#9e7d43}
+.activationTag,.eyebrow{background:#b89a6215;border:1px solid #b89a6240;color:#80683e}
+.activationHero h1{color:#202421}.activationHero h1 span{color:#a8874e}
+.panel{
+  background:#fffdf8;color:#202421;border:1px solid #e4dccd;
+  box-shadow:0 1px 0 #b89a6260,0 24px 55px #20242112;
+}
+.sub{color:#6e6c63}
+.input{border:1px solid #d5cbb8;background:#faf7f0;color:#202421}
+.input:focus{border-color:#b89a62;box-shadow:0 0 0 3px #b89a6225}
+.btn{background:#202421;color:#f7f4ed;border:1px solid #b89a6277}
+.notice.ok{background:#e8f1e8;color:#2c5b3e}.notice.err{background:#f6e5d7;color:#854c2e}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}

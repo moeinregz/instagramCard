@@ -5,13 +5,13 @@ import { FormEvent, useEffect, useState } from "react";
 type Notice = { type: "ok" | "err"; text: string } | null;
 
 function CheckIcon() {
-  return <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#ADC7E9"/><path d="m13 24 7 7 15-16" fill="none" stroke="#131D38" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round"/></svg>;
+  return <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#F1ECE2"/><path d="m13 24 7 7 15-16" fill="none" stroke="#202421" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round"/></svg>;
 }
 function WalletIcon() {
-  return <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="16" width="48" height="36" rx="8" fill="#ADC7E9" stroke="#131D38" strokeWidth="3"/><path d="M8 24h48" stroke="#131D38" strokeWidth="3"/><path d="M40 34h16v12H40a6 6 0 0 1 0-12Z" fill="#FFC20D" stroke="#131D38" strokeWidth="3"/><circle cx="43" cy="40" r="1.8" fill="#131D38"/></svg>;
+  return <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="16" width="48" height="36" rx="8" fill="#F1ECE2" stroke="#202421" strokeWidth="3"/><path d="M8 24h48" stroke="#202421" strokeWidth="3"/><path d="M40 34h16v12H40a6 6 0 0 1 0-12Z" fill="#B89A62" stroke="#202421" strokeWidth="3"/><circle cx="43" cy="40" r="1.8" fill="#202421"/></svg>;
 }
 function TimerIcon() {
-  return <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="35" r="22" fill="#ADC7E9" stroke="#131D38" strokeWidth="3"/><path d="M25 7h14M32 7v6M47 17l5-5" fill="none" stroke="#131D38" strokeWidth="3.5" strokeLinecap="round"/><path d="M32 22v14l10 6" fill="none" stroke="#131D38" strokeWidth="4" strokeLinecap="round"/><path d="m22 35 7 7 13-15" fill="none" stroke="#FFC20D" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/></svg>;
+  return <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="35" r="22" fill="#F1ECE2" stroke="#202421" strokeWidth="3"/><path d="M25 7h14M32 7v6M47 17l5-5" fill="none" stroke="#202421" strokeWidth="3.5" strokeLinecap="round"/><path d="M32 22v14l10 6" fill="none" stroke="#202421" strokeWidth="4" strokeLinecap="round"/><path d="m22 35 7 7 13-15" fill="none" stroke="#B89A62" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/></svg>;
 }
 
 export default function Home() {
