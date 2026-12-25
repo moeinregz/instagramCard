@@ -414,3 +414,29 @@ body{overscroll-behavior-y:contain}
 :root[data-theme="dark"] .startButton,.btn{background:#b5122a!important;box-shadow:0 4px 0 #700b1b,0 12px 25px rgba(181,18,42,.22)!important}
 :root[data-theme="dark"] .heroKicker,:root[data-theme="dark"] .stepsHeading span{color:#ff9aaa!important}
 :root[data-theme="dark"] .cardStage:before{background:rgba(181,18,42,.18)!important}
+
+/* Final refinement: pure black canvas, restrained blood-red accents */
+:root{--page-bg:#000000;--page-accent:#a90825;--page-accent-soft:rgba(169,8,37,.12);--page-highlight:#c41432}
+:root[data-theme="dark"]{--page-bg:#000000;--page-accent:#a90825;--page-accent-soft:rgba(169,8,37,.12);--page-highlight:#c41432}
+:root[data-theme="dark"] .landing,
+:root[data-theme="dark"] .activationPage,
+:root[data-theme="dark"] body{background:#000!important}
+:root[data-theme="dark"] .landing{background:#000!important}
+:root[data-theme="dark"] .landing .watermark{display:none!important}
+:root[data-theme="dark"] .brandmark{background:#111!important;color:#f7f6f4!important;border-color:rgba(169,8,37,.25)!important}
+:root[data-theme="dark"] .brand b{color:#c41432!important}
+:root[data-theme="dark"] .heroKicker{background:rgba(255,255,255,.045)!important;border-color:rgba(255,255,255,.09)!important;color:#c7c2c3!important}
+:root[data-theme="dark"] .landingFeature{background:#111!important;color:#f7f6f4!important;border:1px solid rgba(255,255,255,.09)!important;box-shadow:0 10px 24px rgba(0,0,0,.4)!important}
+:root[data-theme="dark"] .landingFeature:hover{border-color:rgba(169,8,37,.35)!important;box-shadow:0 12px 26px rgba(0,0,0,.48)!important}
+:root[data-theme="dark"] .featureTop svg:first-child{filter:grayscale(.25)}
+:root[data-theme="dark"] .startButton{background:#a90825!important;box-shadow:0 3px 0 #650817,0 8px 18px rgba(169,8,37,.12)!important}
+:root[data-theme="dark"] .cardStage:before{background:rgba(169,8,37,.07)!important}
+:root[data-theme="dark"] .stepsHeading span{color:#d7cfd0!important;background:rgba(255,255,255,.045)!important;border-color:rgba(255,255,255,.08)!important}
+:root[data-theme="dark"] .stepNumber{background:#a90825!important;outline-color:rgba(169,8,37,.45)!important}
+:root[data-theme="dark"] .routeLine{background:linear-gradient(90deg,transparent,rgba(169,8,37,.8),rgba(255,255,255,.18),rgba(169,8,37,.8),transparent)!important}
+.titleLockup{position:relative;isolation:isolate;width:100%;margin:0 0 9px;padding-top:0}
+.titleLockup .brandTitle{position:relative;z-index:1;margin:0!important}
+.englishBrand{position:absolute;z-index:0;right:-5px;top:-35px;direction:ltr;white-space:nowrap;font-family:Arial,Helvetica,sans-serif;font-size:clamp(48px,7vw,100px);font-weight:900;letter-spacing:-.075em;line-height:1;color:transparent;background:linear-gradient(180deg,rgba(193,18,47,.23) 0%,rgba(193,18,47,.12) 58%,rgba(193,18,47,0) 100%);-webkit-background-clip:text;background-clip:text;pointer-events:none;user-select:none}
+:root[data-theme="dark"] .brandTitle .accentLine{color:#f7f6f4!important}
+:root[data-theme="dark"] .brandTitle .decodeLine:first-child{color:#f7f6f4!important}
+@media(max-width:850px){.titleLockup{margin-bottom:7px}.englishBrand{right:0;top:-18px;font-size:clamp(40px,11vw,66px)}}

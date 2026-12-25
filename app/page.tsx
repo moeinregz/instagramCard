@@ -75,11 +75,11 @@ export default function Home() {
 
   return <main className={`landing${darkMode ? " theme-dark" : ""}${themeWipe ? " theme-wipe" : ""}`}>
     <div className="watermark" aria-hidden="true">PIKASO</div>
-    <nav className="nav"><a href="/" className="brand"><BrandMark/><span>پیکاسو <b>کارت</b></span></a><div className="navActions"><span className="navChip">کارت هوشمند اینستاگرام</span><button className="themeToggle" type="button" onClick={toggleTheme} aria-label={darkMode ? "فعال کردن تم روشن" : "فعال کردن تم تاریک"} title={darkMode ? "تم روشن" : "تم تاریک"}><span className="themeGlyph">{darkMode ? "☼" : "☾"}</span><span className="themeLabel">{darkMode ? "روشن" : "تاریک"}</span></button></div></nav>
+    <nav className="nav"><a href="/" className="brand"><BrandMark/><span>پیکاسو <b>کارت</b></span></a><div className="navActions"><button className="themeToggle" type="button" onClick={toggleTheme} aria-label={darkMode ? "فعال کردن تم روشن" : "فعال کردن تم تاریک"} title={darkMode ? "تم روشن" : "تم تاریک"}><span className="themeGlyph">{darkMode ? "☼" : "☾"}</span><span className="themeLabel">{darkMode ? "روشن" : "تاریک"}</span></button></div></nav>
     <section className="landingHero">
       <div className="heroCopy">
         <p className="heroKicker">کارت هوشمند اینستاگرام</p>
-        <h1 className="brandTitle"><span className="decodeLine">یه اسکن،</span><br className="desktopBreak"/><span className="decodeLine accentLine">یه ارتباط.</span></h1>
+        <div className="titleLockup"><span className="englishBrand" aria-hidden="true">PIKASO CARD</span><h1 className="brandTitle"><span className="decodeLine">یه اسکن،</span><br className="desktopBreak"/><span className="decodeLine accentLine">یه ارتباط.</span></h1></div>
         <p className="heroDescription">کارت رو اسکن کن؛ مستقیم به اینستاگرامت وصل شو.</p>
         <div className="featureGrid">
           <div className="landingFeature"><div className="featureTop"><WalletIcon/><CheckIcon/></div><strong>کم‌هزینه و اقتصادی</strong></div>
