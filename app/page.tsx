@@ -5,7 +5,10 @@ import { FormEvent, useEffect, useState } from "react";
 type Notice = { type: "ok" | "err"; text: string } | null;
 
 function CheckIcon() {
-  return <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#F1ECE2"/><path d="m13 24 7 7 15-16" fill="none" stroke="#202421" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round"/></svg>;
+  return <svg className="checkDraw" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#F1ECE2"/><path d="m13 24 7 7 15-16" fill="none" stroke="#202421" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round"/></svg>;
+}
+function BrandMark() {
+  return <span className="brandmark" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="5" y="5" width="12" height="12" rx="3"/><rect x="23" y="5" width="12" height="12" rx="3"/><rect x="5" y="23" width="12" height="12" rx="3"/><path d="M23 23h5v5h7v7H23z"/><rect x="29" y="23" width="6" height="6" rx="1"/></svg></span>;
 }
 function WalletIcon() {
   return <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="16" width="48" height="36" rx="8" fill="#F1ECE2" stroke="#202421" strokeWidth="3"/><path d="M8 24h48" stroke="#202421" strokeWidth="3"/><path d="M40 34h16v12H40a6 6 0 0 1 0-12Z" fill="#B89A62" stroke="#202421" strokeWidth="3"/><circle cx="43" cy="40" r="1.8" fill="#202421"/></svg>;
@@ -20,8 +23,14 @@ export default function Home() {
   const [busy, setBusy] = useState(false);
   const [activationMode, setActivationMode] = useState(false);
   const [message, setMessage] = useState<Notice>(null);
+  const [darkMode, setDarkMode] = useState(false);
+  const [themeWipe, setThemeWipe] = useState(false);
 
   useEffect(() => {
+    const savedTheme = window.localStorage.getItem("pikaso-card-theme");
+    const initialDark = savedTheme === "dark";
+    setDarkMode(initialDark);
+    document.documentElement.dataset.theme = initialDark ? "dark" : "light";
     const params = new URLSearchParams(window.location.search);
     const card = params.get("card") || "";
     setCode(card);
@@ -32,6 +41,15 @@ export default function Home() {
     if (status === "error") setMessage({ type: "err", text: "سرور نتوانست کارت را بررسی کند. تنظیمات دیتابیس را بررسی کن و دوباره QR را اسکن کن." });
     if (status === "try-again") setMessage({ type: "err", text: "لطفاً QR کارت را دوباره اسکن کن." });
   }, []);
+
+  function toggleTheme() {
+    const nextDark = !darkMode;
+    setThemeWipe(true);
+    setDarkMode(nextDark);
+    document.documentElement.dataset.theme = nextDark ? "dark" : "light";
+    window.localStorage.setItem("pikaso-card-theme", nextDark ? "dark" : "light");
+    window.setTimeout(() => setThemeWipe(false), 700);
+  }
 
   async function submit(e: FormEvent) {
     e.preventDefault(); setBusy(true); setMessage(null);
@@ -48,31 +66,32 @@ export default function Home() {
   if (activationMode) {
     return (
     <main className="activationPage"><div className="activationWrap">
-    <header className="activationTop"><a href="/" className="miniBrand"><span className="miniMark">پ</span><span>پیکاسو <b>کارت</b></span></a><span className="activationTag">فعال‌سازی</span></header>
+    <header className="activationTop"><a href="/" className="miniBrand"><BrandMark/><span>پیکاسو <b>کارت</b></span></a><span className="activationTag">فعال‌سازی</span></header>
     <section className="activationHero"><span className="eyebrow">PIKASO CARD</span><h1>پیجت رو وصل کن<span>.</span></h1></section>
-    <form className="panel" onSubmit={submit}><h2>فعال‌سازی کارت</h2><p className="sub">شناسه کارت: <strong>{code}</strong></p><label className="field" htmlFor="instagram">آیدی اینستاگرام</label><input className="input" id="instagram" value={instagram} onChange={e=>setInstagram(e.target.value)} placeholder="مثلاً regzly یا @regzly" required maxLength={100} autoCapitalize="none" autoCorrect="off"/><p className="sub inputHint">فقط آیدی پیج رو وارد کن.</p><button className="btn" disabled={busy || !code}>{busy ? "در حال فعال‌سازی..." : "فعال‌سازی کارت ←"}</button>{message && <div role="status" className={`notice ${message.type}`}>{message.text}</div>}</form>
+    <form className="panel" onSubmit={submit}><h2>فعال‌سازی کارت</h2><p className="sub">شناسه کارت: <strong>{code}</strong></p><label className="field" htmlFor="instagram">آیدی اینستاگرام</label><input className="input" id="instagram" value={instagram} onChange={e=>setInstagram(e.target.value)} placeholder="مثلاً regzly یا @regzly" aria-describedby="instagram-feedback" pattern="^@?[A-Za-z0-9._]{1,30}$" required maxLength={31} autoCapitalize="none" autoCorrect="off"/><p id="instagram-feedback" className="sub inputHint">فقط آیدی پیج رو وارد کن؛ بدون فاصله و لینک.</p><button className="btn" disabled={busy || !code}>{busy ? "در حال فعال‌سازی..." : "فعال‌سازی کارت ←"}</button>{message && <div role="status" className={`notice ${message.type}`}>{message.text}</div>}</form>
   </div></main>
     );
   }
 
-  return <main className="landing">
-    <div className="watermark" aria-hidden="true">PIKASO CARD</div>
-    <nav className="nav"><a href="/" className="brand"><span className="brandmark">پ</span><span>پیکاسو <b>کارت</b></span></a><span className="navChip">کارت هوشمند اینستاگرام</span></nav>
+  return <main className={`landing${darkMode ? " theme-dark" : ""}${themeWipe ? " theme-wipe" : ""}`}>
+    <div className="watermark" aria-hidden="true">PIKASO</div>
+    <nav className="nav"><a href="/" className="brand"><BrandMark/><span>پیکاسو <b>کارت</b></span></a><div className="navActions"><span className="navChip">کارت هوشمند اینستاگرام</span><button className="themeToggle" type="button" onClick={toggleTheme} aria-label={darkMode ? "فعال کردن تم روشن" : "فعال کردن تم تاریک"} title={darkMode ? "تم روشن" : "تم تاریک"}><span className="themeGlyph">{darkMode ? "☼" : "☾"}</span><span className="themeLabel">{darkMode ? "روشن" : "تاریک"}</span></button></div></nav>
     <section className="landingHero">
       <div className="heroCopy">
         <p className="heroKicker">کارت هوشمند اینستاگرام</p>
-        <h1 className="brandTitle">یه اسکن،<br className="desktopBreak"/><span> یه ارتباط.</span></h1>
+        <h1 className="brandTitle"><span className="decodeLine">یه اسکن،</span><br className="desktopBreak"/><span className="decodeLine accentLine">یه ارتباط.</span></h1>
+        <p className="heroDescription">کارت رو اسکن کن؛ مستقیم به اینستاگرامت وصل شو.</p>
         <div className="featureGrid">
           <div className="landingFeature"><div className="featureTop"><WalletIcon/><CheckIcon/></div><strong>کم‌هزینه و اقتصادی</strong></div>
           <div className="landingFeature"><div className="featureTop"><TimerIcon/><CheckIcon/></div><strong>فعال‌سازی ۵ دقیقه‌ای</strong></div>
         </div>
         <a className="startButton" href="/order"><span>شروع کن</span><span className="buttonArrow">←</span></a>
-        {message && <div role="status" className={`notice ${message.type}`}>{message.text}</div>}
+        {message && <div role="status" className={`notice toastNotice ${message.type}`}><span>{message.text}</span><button type="button" onClick={() => setMessage(null)} aria-label="بستن پیام">×</button></div>}
       </div>
       <div className="cardStage" aria-label="نمونه کارت پیکاسو کارت">
         <div className="productPhoto"><img src="/instagram-card.webp" alt="کارت پیکاسو روی شیشه مغازه با QR اینستاگرام"/></div>
       </div>
     </section>
-    <section className="stepsSection" id="steps"><div className="stepsHeading"><span>از اینجا شروع می‌شه</span><h2>سه قدم تا اتصال</h2></div><div className="routeSteps"><div className="routeLine" aria-hidden="true"/><div className="step"><span className="stepNumber">۱</span><b>ثبت سفارش</b></div><div className="step"><span className="stepNumber">۲</span><b>دریافت کارت</b></div><div className="step"><span className="stepNumber">۳</span><b>اتصال اینستاگرام</b></div></div></section>
+    <section className="stepsSection" id="steps"><div className="stepsHeading"><span>ساده و سریع</span><h2>۳ مرحله تا اتصال</h2></div><div className="routeSteps"><div className="routeLine" aria-hidden="true"/><div className="step"><span className="stepNumber">۱</span><b>ثبت سفارش</b></div><div className="step"><span className="stepNumber">۲</span><b>دریافت کارت</b></div><div className="step"><span className="stepNumber">۳</span><b>اتصال اینستاگرام</b></div></div></section>
   </main>;
 }
