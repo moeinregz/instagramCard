@@ -25,3 +25,85 @@
 .dangerOutlineButton{border:1px solid #e5a5a9;color:#a52d36;background:#fff;padding:9px 13px}.dangerOutlineButton:hover{background:#fff0f0}.dangerButton:disabled,.dangerOutlineButton:disabled{opacity:.55;cursor:not-allowed;transform:none}
 .managedCardsList{display:grid;gap:8px;margin-top:12px;max-height:520px;overflow:auto}.managedCardRow{display:flex;align-items:center;gap:14px;padding:13px 15px;border:1px solid #e5e9f0;border-radius:13px;background:#fff}.managedCardCode{display:grid;gap:4px;flex:1;min-width:0}.managedCardCode strong{color:#131D38;direction:ltr;text-align:right;font-size:14px}.managedCardCode small{color:#778197;font-size:12px}.managedStatus{font-size:12px;padding:5px 9px;border-radius:20px;background:#eef2f8;color:#5d6880}.managedStatus.isActive{background:#e8f6ee;color:#26794d}
 @media(max-width:600px){.deleteAllRow{align-items:stretch;flex-direction:column}.dangerButton{width:100%}.managedCardRow{gap:8px;padding:10px}.managedStatus{display:none}.dangerOutlineButton{font-size:12px;padding:8px 10px}}
+
+/* Responsive fit: keep the landing page inside one viewport with 15px outer spacing */
+.landing{
+  height:100svh;
+  min-height:0;
+  padding:15px;
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto;
+  gap:clamp(8px,1.3vh,16px);
+  overflow:hidden;
+}
+.landingHero{min-height:0;margin:0 auto;align-self:stretch;gap:clamp(16px,2.4vw,36px)}
+.heroCopy{min-height:0;padding:0;gap:0}
+.brandTitle{font-size:clamp(54px,6.4vw,100px);margin-bottom:clamp(12px,2vh,24px)}
+.featureGrid{gap:10px}
+.landingFeature{min-height:clamp(108px,16vh,150px);padding:clamp(12px,1.3vw,18px)}
+.featureTop svg:first-child{width:clamp(36px,3.2vw,48px);height:clamp(36px,3.2vw,48px)}
+.startButton{margin-top:clamp(12px,1.7vh,20px)}
+.cardStage{min-height:0;height:100%;align-self:stretch}
+.productPhoto{width:min(100%, min(58vh, 590px));max-height:100%;aspect-ratio:1;padding:8px}
+.stepsSection{margin:0 auto;padding:10px 12px 0;flex-shrink:0}
+.stepsHeading{margin-bottom:10px}
+.routeSteps{gap:12px}
+.step{padding:9px 13px}
+@media(max-width:850px){
+  .landing{height:100svh;min-height:0;padding:15px;gap:clamp(5px,0.8vh,9px);grid-template-rows:auto minmax(0,1fr) auto}
+  .nav{min-height:36px;gap:8px}
+  .landingHero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:clamp(4px,0.7vh,8px);margin:0;min-height:0}
+  .heroCopy{padding:0;min-height:0}
+  .heroKicker{font-size:10px;margin:0 0 5px;padding:5px 9px}
+  .brandTitle{font-size:clamp(30px,7.3vw,43px);line-height:1.04;white-space:nowrap;letter-spacing:-.06em;margin:0 0 clamp(7px,1.1vh,12px)}
+  .featureGrid{gap:8px}
+  .landingFeature{min-height:clamp(78px,11vh,100px);padding:9px 11px;border-radius:13px}
+  .featureTop svg:first-child{width:clamp(29px,7vw,36px);height:clamp(29px,7vw,36px)}
+  .featureTop svg:last-child{width:21px;height:21px}
+  .landingFeature strong{font-size:clamp(12px,3.3vw,15px);line-height:1.35}
+  .startButton{margin-top:clamp(7px,1vh,11px);padding:5px 7px 5px 13px;font-size:14px;min-height:42px}
+  .buttonArrow{width:32px;height:32px;font-size:20px}
+  .cardStage{height:100%;aspect-ratio:auto;min-height:0;margin:0;display:grid;place-items:center;overflow:visible}
+  .cardStage:before{width:62%;height:65%;filter:blur(25px)}
+  .productPhoto{width:min(100%, min(34vh, 330px));height:auto;max-height:100%;aspect-ratio:1;padding:6px;border-radius:18px}
+  .productPhoto img{border-radius:12px}
+  .stepsSection{padding:7px 6px 0;margin:0;border-radius:12px 12px 0 0}
+  .stepsHeading{margin-bottom:7px;gap:8px}
+  .stepsHeading h2{font-size:clamp(15px,4vw,18px)}
+  .stepsHeading span{font-size:9px}
+  .routeSteps{gap:6px}
+  .routeLine{top:17px}
+  .step{gap:6px;padding:7px 3px;border-radius:10px}
+  .stepNumber{flex:0 0 24px;width:24px;height:24px;font-size:11px;border-width:2px;outline-width:1px}
+  .step b{font-size:clamp(9px,2.7vw,11px);line-height:1.35}
+}
+@media(max-width:390px){
+  .navChip{font-size:8px;padding:6px 8px}
+  .brand{font-size:12px;gap:6px}
+  .brandmark{width:30px;height:30px;font-size:18px}
+  .brandTitle{font-size:clamp(28px,7.2vw,32px)}
+  .productPhoto{width:min(100%, 29vh, 275px)}
+  .landingFeature strong{font-size:11px}
+  .stepsHeading h2{font-size:15px}
+}
+@media(max-height:760px){
+  .landing{gap:6px}
+  .brandTitle{font-size:clamp(48px,5.6vw,82px);margin-bottom:10px}
+  .landingFeature{min-height:100px}
+  .productPhoto{width:min(100%, 48vh, 490px)}
+  .stepsSection{padding-top:7px}
+  .stepsHeading{margin-bottom:6px}
+}
+@media(max-width:850px) and (max-height:760px){
+  .landing{gap:4px}
+  .brandTitle{font-size:clamp(27px,6.6vw,34px);margin-bottom:6px}
+  .heroKicker{margin-bottom:3px;padding:4px 8px}
+  .landingFeature{min-height:68px;padding:7px 9px}
+  .featureTop svg:first-child{width:26px;height:26px}
+  .startButton{min-height:36px;margin-top:5px}
+  .buttonArrow{width:27px;height:27px}
+  .productPhoto{width:min(100%, 26vh, 240px)}
+  .stepsSection{padding-top:5px}
+  .stepsHeading{margin-bottom:4px}
+  .step{padding:5px 2px}
+}
